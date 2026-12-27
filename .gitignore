@@ -1,0 +1,13 @@
+/.build/
+/.venv/
+/browser/runtime/
+__pycache__/
+*.zip
+*.iso
+*.exe
+*.dll
+*.wasm
+*.pack
+*.bin
+*.pth
+*.safetensors

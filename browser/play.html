@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robin Hood: Defender of the Crown · A browser experiment by kikos.dev</title>
+<meta name="description" content="A 2003 PC game recompiled for the browser. Play with enhanced graphics or the original look, and see how the port works.">
+<meta property="og:title" content="Robin Hood: Defender of the Crown">
+<meta property="og:type" content="website">
+<meta property="og:description" content="An unofficial browser port of the 2003 PC game, with widescreen graphics and browser saves. A project by kikos.dev.">
+<link rel="stylesheet" href="./standalone/player.css">
+<main>
+  <section id="player" aria-label="Game player">
+    <div id="stage">
+      <canvas id="canvas" width="640" height="480" tabindex="-1" aria-label="Robin Hood game"></canvas>
+      <section id="camp">
+        <div class="title">
+          <svg class="crest" viewBox="0 0 200 32" aria-hidden="true">
+            <path d="M0 16h74m52 0h74M70 16l4-3 4 3-4 3zm52 0 4-3 4 3-4 3z"/>
+            <path fill="currentColor" stroke="none" d="M84 8l9 6 7-12 7 12 9-6-4 15H88zm5 17h22v3H89z"/>
+          </svg>
+          <h1>Robin Hood</h1>
+          <div class="subtitle">Defender of the Crown</div>
+          <div class="action">
+            <progress id="progress" aria-label="Loading game"></progress>
+            <button id="play" hidden disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 2v16l13-8Z"/></svg>Play game</button>
+            <div id="message" role="status">Finding Sherwood…</div>
+            <button id="retry" hidden>Reload</button>
+          </div>
+        </div>
+      </section>
+      <video id="movie" playsinline hidden></video>
+      <button id="skipMovie" hidden>Skip</button>
+      <span id="rate" aria-label="Frames per second"></span>
+      <output id="status" hidden></output>
+    </div>
+    <div class="toolbar">
+      <button id="library" disabled><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4zM9 8h6"/></svg>Saved games<span id="count" hidden></span></button>
+      <button id="capture" hidden aria-label="Capture mouse"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span>Capture mouse</span></button>
+      <span class="space"></span>
+      <label class="switch" id="quality"><input type="checkbox" id="enhanced" checked>Enhanced graphics</label>
+      <button id="settings" title="Player settings" aria-label="Player settings"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h12m4 0h2"/><circle cx="9" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></button>
+      <button id="full" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+    <dialog id="options" aria-labelledby="preferences">
+      <form method="dialog"><h2 id="preferences">Player settings</h2><button aria-label="Close">×</button></form>
+      <label class="aspect">Aspect ratio
+        <select id="aspect">
+          <option value="auto">Match graphics</option>
+          <option value="wide">16:9 · Widescreen</option>
+          <option value="classic">4:3 · Original</option>
+        </select>
+      </label>
+      <p id="qualityNote">Match graphics uses 16:9 with enhanced graphics and 4:3 without. Choose either ratio before playing to override it.</p>
+      <label class="switch"><input type="checkbox" id="skipMovies">Skip cinematics</label>
+      <label class="switch"><input type="checkbox" id="fps">Show FPS</label>
+      <p>Use Escape to skip a movie or release the mouse.</p>
+      <div class="actions"><button id="download" disabled>Download in background</button></div>
+      <p id="downloadNote" role="status">Keep this tab open to save game files, HD textures and movies in this browser (about 450 MB).</p>
+    </dialog>
+    <dialog id="saves" aria-labelledby="saved">
+      <form method="dialog"><h2 id="saved">Saved games</h2><button aria-label="Close">×</button></form>
+      <p id="saveHelp">Choose Save Game in the game menu. Use Load Game to return to a slot in this browser.</p>
+      <div id="slots"></div>
+      <div class="actions"><button id="load">Import saves</button><button id="save">Export saves</button></div>
+      <input type="file" hidden accept=".json" id="file">
+      <p id="storage" role="status"></p>
+      <p id="backup">Clearing site data also deletes your saves. Export a backup first.</p>
+    </dialog>
+  </section>
+  <p class="intro">
+    Unofficial browser port by <a href="https://kikos.dev/" target="_blank">kikos.dev</a>
+  </p>
+  <section class="byline">
+    <svg class="crest" viewBox="0 0 200 32" aria-hidden="true">
+      <path d="M0 16h74m52 0h74M70 16l4-3 4 3-4 3zm52 0 4-3 4 3-4 3z" />
+      <path fill="currentColor" stroke="none" d="M84 8l9 6 7-12 7 12 9-6-4 15H88zm5 17h22v3H89z" />
+    </svg>
+    <p>I wanted to replay a game from my childhood. I got a little carried away.</p>
+    <a href="https://kikos.dev/blog/robin-hood/" target="_blank" rel="noopener">Recompiling Robin&nbsp;Hood for the browser&nbsp;↗</a>
+  </section>
+  <footer>
+    Built by <a href="https://kikos.dev">kikos.dev</a> · Inspired by <a href="https://github.com/th0mk/nfsu2-web">NFS Underground 2 Web</a> · <button id="notices">Credits &amp; licenses</button>
+    <p>Unofficial preservation project. The original game belongs to its respective rights holders, who have not endorsed this port.</p>
+  </footer>
+  <dialog id="credits" aria-labelledby="attribution">
+    <form method="dialog"><h2 id="attribution">Credits &amp; licenses</h2><button aria-label="Close">×</button></form>
+    <h3>Original game</h3>
+    <p>Cinemaware created <em>Robin Hood: Defender of the Crown</em> (2003). The licenses below do not cover the game, its artwork, music or movies.</p>
+    <h3>Browser port</h3>
+    <p><a href="https://kikos.dev">kikos.dev</a> adapted the recompilation tools from <a href="https://github.com/th0mk/nfsu2-web">th0mk’s NFS Underground 2 Web</a>, based on <a href="https://github.com/TalhaMudo/NFSU2Recomp">Talha Müderrisoğlu’s recompiler</a>. <a href="runtime/Standalone/LICENSE" target="_blank" rel="noopener">MIT license</a></p>
+    <h3>Enhanced graphics</h3>
+    <p>We upscaled textures with <a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a> and Philip Hofmann’s <a href="https://huggingface.co/Phips/4xTextures_GTAV_rgt-s">4xTextures_GTAV_rgt-s</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Kim2091’s <a href="https://github.com/Kim2091/PBRify_Remix">PBRify NormalV3</a> (CC0) supplied surface detail.</p>
+    <h3>Type</h3>
+    <p>Cinzel by the Cinzel Project Authors · <a href="standalone/cinzel-license.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a></p>
+  </dialog>
+</main>
+<script type="module" src="./standalone/main.js"></script>
+</html>
